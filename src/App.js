@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ChevronRight, Zap, Target, Users, TrendingUp, Cpu, DollarSign, Briefcase, Upload } from 'lucide-react';
+import { Menu, X, ChevronRight, Zap, Target, Users, TrendingUp, Cpu, DollarSign, Briefcase } from 'lucide-react';
 
 export default function TrueSpinWebsite() {
   const [currentPage, setCurrentPage] = useState('home');
@@ -41,7 +41,6 @@ export default function TrueSpinWebsite() {
     { id: 'home', label: 'Home' },
     { id: 'technology', label: 'Technology' },
     { id: 'applications', label: 'Applications' },
-    { id: 'business', label: 'Business' },
     { id: 'team', label: 'Team' }
   ];
 
@@ -51,12 +50,14 @@ export default function TrueSpinWebsite() {
       <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-slate-900/95 backdrop-blur-sm shadow-lg' : 'bg-transparent'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-            <button onClick={() => navigateTo('home')} className="flex items-center space-x-2">
-              <div className="w-10 h-10 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-lg flex items-center justify-center">
-                <Zap className="text-white" size={24} />
-              </div>
-              <span className={`text-xl font-bold ${scrolled || currentPage !== 'home' ? 'text-white' : 'text-slate-900'}`}>TrueSpin</span>
-            </button>
+          <button onClick={() => navigateTo('home')} className="flex items-center space-x-2">
+  <img 
+    src="/images/flyonix-logo.png" 
+    alt="Flyonix Logo" 
+    className="h-10 w-auto"
+  />
+  <span className={`text-xl font-bold ${scrolled || currentPage !== 'home' ? 'text-white' : 'text-slate-900'}`}>Flyonix</span>
+</button>
             
             {/* Desktop Menu */}
             <div className="hidden md:flex space-x-6">
@@ -104,19 +105,20 @@ export default function TrueSpinWebsite() {
       {currentPage === 'home' && <HomePage navigateTo={navigateTo} scrollToSection={scrollToSection} visibleSections={visibleSections} />}
       {currentPage === 'technology' && <TechnologyPage />}
       {currentPage === 'applications' && <ApplicationsPage />}
-      {currentPage === 'business' && <BusinessPage />}
       {currentPage === 'team' && <TeamPage />}
 
       {/* Footer */}
       <footer className="bg-slate-950 text-slate-400 py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row justify-between items-center">
-            <div className="flex items-center space-x-2 mb-4 md:mb-0">
-              <div className="w-8 h-8 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-lg flex items-center justify-center">
-                <Zap className="text-white" size={20} />
-              </div>
-              <span className="text-xl font-bold text-white">TrueSpin</span>
-            </div>
+          <div className="flex items-center space-x-2 mb-4 md:mb-0">
+  <img 
+    src="/images/flyonix-logo.png" 
+    alt="Flyonix Logo" 
+    className="h-8 w-auto"
+  />
+  <span className="text-xl font-bold text-white">Flyonix</span>
+</div>
             <div className="flex space-x-6 mb-4 md:mb-0">
               {pages.map((page) => (
                 <button key={page.id} onClick={() => navigateTo(page.id)} className="hover:text-cyan-400 transition-colors text-sm">
@@ -127,7 +129,7 @@ export default function TrueSpinWebsite() {
           </div>
           <div className="text-center mt-6 text-sm border-t border-slate-800 pt-6">
             <p>Lab-grade IMU calibration anywhere, anytime.</p>
-            <p className="text-xs mt-2">© 2025 TrueSpin. Conrad Challenge Innovation.</p>
+            <p className="text-xs mt-2">© 2025 Flyonix.</p>
           </div>
         </div>
       </footer>
@@ -348,24 +350,24 @@ function TechnologyPage() {
   return (
     <div className="pt-24 pb-20 bg-slate-50 min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h1 className="text-5xl font-bold text-slate-900 mb-4">How TrueSpin Works</h1>
-          <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-            Deep dive into the technical architecture and calibration methodology
-          </p>
-        </div>
+      <div className="text-center mb-16">
+  <h1 className="text-5xl font-bold text-slate-900 mb-4">How TrueSpin Works</h1>
+  <p className="text-xl text-slate-600 max-w-3xl mx-auto">
+    Deep dive into the technical architecture and calibration methodology
+  </p>
+</div>
 
-        {/* Image Placeholder */}
-        <div className="bg-white rounded-2xl p-12 shadow-xl mb-12 text-center border-2 border-dashed border-slate-300">
-          <div className="w-16 h-16 bg-slate-200 rounded-lg mx-auto mb-4 flex items-center justify-center">
-            <Upload className="text-slate-400" size={32} />
-          </div>
-          <p className="text-slate-500 text-lg">Add your TrueSpin prototype image here</p>
-          <p className="text-slate-400 text-sm mt-2">Recommended: High-quality photo showing the full system</p>
-        </div>
+{/* Mechanism Image */}
+<div className="mb-12">
+  <img 
+    src="/images/truespin-mechanism.jpg" 
+    alt="TrueSpin Mechanism" 
+    className="w-full max-w-4xl mx-auto rounded-2xl shadow-2xl"
+  />
+</div>
 
-        {/* System Overview */}
-        <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-8 md:p-12 text-white mb-12">
+{/* System Overview */}
+<div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-8 md:p-12 text-white mb-12">
           <h2 className="text-3xl font-bold mb-6 flex items-center">
             <Cpu className="mr-3 text-cyan-400" size={32} />
             System Architecture
@@ -468,14 +470,7 @@ function TechnologyPage() {
           </div>
         </div>
 
-        {/* Add More Content Section */}
-        <div className="mt-12 bg-slate-100 border-2 border-dashed border-slate-300 rounded-xl p-8 text-center">
-          <Upload className="mx-auto text-slate-400 mb-4" size={48} />
-          <h3 className="text-xl font-bold text-slate-700 mb-2">Add More Technical Details</h3>
-          <p className="text-slate-600">
-            Add diagrams, flowcharts, test results, or additional technical documentation here
-          </p>
-        </div>
+        
       </div>
     </div>
   );
@@ -649,189 +644,6 @@ function ApplicationsPage() {
   );
 }
 
-// BUSINESS PAGE
-function BusinessPage() {
-  return (
-    <div className="pt-24 pb-20 bg-slate-50 min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h1 className="text-5xl font-bold text-slate-900 mb-4">Business Model</h1>
-          <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-            Multiple revenue streams ensure sustainable growth and customer value
-          </p>
-        </div>
-
-        {/* Revenue Streams */}
-        <div className="grid md:grid-cols-3 gap-8 mb-16">
-          <div className="bg-white rounded-xl p-8 shadow-lg">
-            <div className="w-14 h-14 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-xl flex items-center justify-center mb-6">
-              <DollarSign size={28} className="text-white" />
-            </div>
-            <h3 className="text-2xl font-bold text-slate-900 mb-4">Hardware Sales</h3>
-            <p className="text-slate-700 mb-4">
-              One-time purchase of TrueSpin calibration device with all necessary hardware and basic software included.
-            </p>
-            <div className="bg-cyan-50 rounded-lg p-4">
-              <p className="text-sm text-slate-700"><strong>Target Price:</strong> $800-1,200 per unit</p>
-              <p className="text-sm text-slate-600 mt-2">Competitive with professional lab services after just 3-5 uses</p>
-            </div>
-          </div>
-
-          <div className="bg-white rounded-xl p-8 shadow-lg">
-            <div className="w-14 h-14 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-xl flex items-center justify-center mb-6">
-              <Zap size={28} className="text-white" />
-            </div>
-            <h3 className="text-2xl font-bold text-slate-900 mb-4">Calibration Services</h3>
-            <p className="text-slate-700 mb-4">
-              For customers who don't want to purchase hardware, we offer mail-in calibration services with quick turnaround.
-            </p>
-            <div className="bg-blue-50 rounded-lg p-4">
-              <p className="text-sm text-slate-700"><strong>Service Fee:</strong> $50-100 per IMU</p>
-              <p className="text-sm text-slate-600 mt-2">48-hour turnaround with calibration certificate</p>
-            </div>
-          </div>
-
-          <div className="bg-white rounded-xl p-8 shadow-lg">
-            <div className="w-14 h-14 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-xl flex items-center justify-center mb-6">
-              <TrendingUp size={28} className="text-white" />
-            </div>
-            <h3 className="text-2xl font-bold text-slate-900 mb-4">Cloud Subscription</h3>
-            <p className="text-slate-700 mb-4">
-              Premium cloud features including calibration history tracking, multi-device management, and advanced analytics.
-            </p>
-            <div className="bg-purple-50 rounded-lg p-4">
-              <p className="text-sm text-slate-700"><strong>Subscription:</strong> $10-20/month</p>
-              <p className="text-sm text-slate-600 mt-2">Free tier available with basic features</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Additional Revenue Opportunities */}
-        <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-8 md:p-12 text-white mb-12">
-          <h2 className="text-3xl font-bold mb-8">Future Revenue Opportunities</h2>
-          <div className="grid md:grid-cols-2 gap-8">
-            <div>
-              <h3 className="text-xl font-bold mb-3 text-cyan-400">B2B Licensing</h3>
-              <p className="text-slate-300 mb-4">
-                License TrueSpin technology to drone manufacturers for integration into their production lines and customer support infrastructure.
-              </p>
-              <p className="text-sm text-cyan-200">Potential for significant recurring revenue</p>
-            </div>
-            <div>
-              <h3 className="text-xl font-bold mb-3 text-cyan-400">Enterprise Solutions</h3>
-              <p className="text-slate-300 mb-4">
-                Custom calibration solutions for large commercial fleets with centralized management, fleet-wide analytics, and white-label options.
-              </p>
-              <p className="text-sm text-cyan-200">Higher margins with enterprise support contracts</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Cost Structure */}
-        <div className="bg-white rounded-2xl p-8 md:p-12 shadow-lg mb-12">
-          <h2 className="text-3xl font-bold text-slate-900 mb-8">Cost Structure</h2>
-          <div className="grid md:grid-cols-2 gap-8">
-            <div>
-              <h3 className="text-xl font-bold text-slate-900 mb-4">Initial Development Costs</h3>
-              <ul className="space-y-3 text-slate-700">
-                <li className="flex items-start">
-                  <div className="w-2 h-2 bg-cyan-500 rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                  <div>
-                    <strong>Research & Design:</strong> Prototype development, testing, and iteration
-                  </div>
-                </li>
-                <li className="flex items-start">
-                  <div className="w-2 h-2 bg-cyan-500 rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                  <div>
-                    <strong>Hardware Components:</strong> Motors, encoders, microcontrollers, mechanical parts
-                  </div>
-                </li>
-                <li className="flex items-start">
-                  <div className="w-2 h-2 bg-cyan-500 rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                  <div>
-                    <strong>Software Development:</strong> Calibration algorithms, cloud platform, user interface
-                  </div>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-xl font-bold text-slate-900 mb-4">Ongoing Operational Costs</h3>
-              <ul className="space-y-3 text-slate-700">
-                <li className="flex items-start">
-                  <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                  <div>
-                    <strong>Manufacturing:</strong> Unit production costs decrease with scale
-                  </div>
-                </li>
-                <li className="flex items-start">
-                  <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                  <div>
-                    <strong>Cloud Infrastructure:</strong> Server hosting, data storage, bandwidth
-                  </div>
-                </li>
-                <li className="flex items-start">
-                  <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                  <div>
-                    <strong>Marketing & Sales:</strong> Digital marketing, partnerships, trade shows
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {/* Market Strategy */}
-        <div className="bg-gradient-to-r from-cyan-500 to-blue-600 rounded-2xl p-8 md:p-12 text-white mb-12">
-          <h2 className="text-3xl font-bold mb-6">Go-to-Market Strategy</h2>
-          <p className="text-cyan-50 mb-8 text-lg">
-            We'll reach customers through targeted channels that reach technically sophisticated drone operators and researchers.
-          </p>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
-              <h4 className="font-bold mb-2">Direct Sales</h4>
-              <p className="text-cyan-50 text-sm">Online store with educational content and demo videos</p>
-            </div>
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
-              <h4 className="font-bold mb-2">University Partnerships</h4>
-              <p className="text-cyan-50 text-sm">Collaborate with robotics labs and provide educational discounts</p>
-            </div>
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
-              <h4 className="font-bold mb-2">Industry Events</h4>
-              <p className="text-cyan-50 text-sm">Demo at drone expos, robotics conferences, and maker faires</p>
-            </div>
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
-              <h4 className="font-bold mb-2">B2B Channels</h4>
-              <p className="text-cyan-50 text-sm">Partner with drone manufacturers and service providers</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Competitive Advantage */}
-        <div className="bg-white rounded-2xl p-8 shadow-lg">
-          <h2 className="text-3xl font-bold text-slate-900 mb-6">Sustainable Competitive Advantage</h2>
-          <p className="text-slate-700 mb-6">
-            TrueSpin's unique combination of hardware design, calibration methodology, and cloud integration creates multiple barriers to competition:
-          </p>
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="border-l-4 border-cyan-500 pl-4">
-              <h4 className="font-bold text-slate-900 mb-2">Proprietary Technology</h4>
-              <p className="text-slate-700 text-sm">Patentable dual-method calibration approach combining turntable and reaction wheel verification</p>
-            </div>
-            <div className="border-l-4 border-blue-500 pl-4">
-              <h4 className="font-bold text-slate-900 mb-2">Network Effects</h4>
-              <p className="text-slate-700 text-sm">Cloud platform creates value through calibration history and community knowledge sharing</p>
-            </div>
-            <div className="border-l-4 border-purple-500 pl-4">
-              <h4 className="font-bold text-slate-900 mb-2">First-Mover Advantage</h4>
-              <p className="text-slate-700 text-sm">Early partnerships and brand recognition in a nascent market segment</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 // TEAM PAGE
 function TeamPage() {
   return (
@@ -845,23 +657,48 @@ function TeamPage() {
         </div>
 
         {/* Team Member Placeholders */}
-        <div className="grid md:grid-cols-3 gap-8 mb-16">
-          {[1, 2, 3].map((member) => (
-            <div key={member} className="bg-white rounded-xl p-8 shadow-lg text-center">
-              <div className="w-32 h-32 bg-gradient-to-br from-slate-200 to-slate-300 rounded-full mx-auto mb-6 flex items-center justify-center border-4 border-slate-100">
-                <Upload className="text-slate-400" size={48} />
-              </div>
-              <div className="bg-slate-100 rounded-lg p-4 mb-4">
-                <p className="text-slate-500 text-sm">Add team member photo here</p>
-              </div>
-              <h3 className="text-xl font-bold text-slate-900 mb-2">Team Member Name</h3>
-              <p className="text-cyan-600 font-semibold mb-4">Role/Title</p>
-              <p className="text-slate-700 text-sm">
-                Add bio, background, expertise, and passion for the project. Highlight relevant skills and why this person is key to TrueSpin's success.
-              </p>
-            </div>
-          ))}
-        </div>
+        {/* Team Members */}
+<div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+  <div className="bg-white rounded-xl p-8 shadow-lg text-center hover:shadow-2xl transition-shadow">
+    <div className="w-24 h-24 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-full mx-auto mb-6 flex items-center justify-center text-white text-3xl font-bold">
+      CK
+    </div>
+    <h3 className="text-xl font-bold text-slate-900 mb-2">Chinmaya Kumar Majhi</h3>
+    <p className="text-cyan-600 font-semibold text-lg">CEO</p>
+  </div>
+
+  <div className="bg-white rounded-xl p-8 shadow-lg text-center hover:shadow-2xl transition-shadow">
+    <div className="w-24 h-24 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full mx-auto mb-6 flex items-center justify-center text-white text-3xl font-bold">
+      NJ
+    </div>
+    <h3 className="text-xl font-bold text-slate-900 mb-2">Naitik Jain</h3>
+    <p className="text-cyan-600 font-semibold text-lg">CTO</p>
+  </div>
+
+  <div className="bg-white rounded-xl p-8 shadow-lg text-center hover:shadow-2xl transition-shadow">
+    <div className="w-24 h-24 bg-gradient-to-br from-purple-400 to-pink-500 rounded-full mx-auto mb-6 flex items-center justify-center text-white text-3xl font-bold">
+      AO
+    </div>
+    <h3 className="text-xl font-bold text-slate-900 mb-2">Ayomikun Oluwaleke</h3>
+    <p className="text-cyan-600 font-semibold text-lg">CRO</p>
+  </div>
+
+  <div className="bg-white rounded-xl p-8 shadow-lg text-center hover:shadow-2xl transition-shadow">
+    <div className="w-24 h-24 bg-gradient-to-br from-green-400 to-cyan-500 rounded-full mx-auto mb-6 flex items-center justify-center text-white text-3xl font-bold">
+      AV
+    </div>
+    <h3 className="text-xl font-bold text-slate-900 mb-2">Amruta Velamuri</h3>
+    <p className="text-cyan-600 font-semibold text-lg">COO</p>
+  </div>
+
+  <div className="bg-white rounded-xl p-8 shadow-lg text-center hover:shadow-2xl transition-shadow">
+    <div className="w-24 h-24 bg-gradient-to-br from-orange-400 to-red-500 rounded-full mx-auto mb-6 flex items-center justify-center text-white text-3xl font-bold">
+      BB
+    </div>
+    <h3 className="text-xl font-bold text-slate-900 mb-2">Baya Belgaide</h3>
+    <p className="text-cyan-600 font-semibold text-lg">CROr</p>
+  </div>
+</div>
 
         {/* Mission & Values */}
         <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-8 md:p-12 text-white mb-12">
